@@ -1,13 +1,18 @@
+import { Link } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
+import { useAuth } from '../hooks/useAuth.js'
 import VendorCard from '../components/VendorCard.jsx'
 import SpecialBanner from '../components/SpecialBanner.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors()
+  const { user } = useAuth()
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={reload} />
+
+  const displayName = user?.displayName || user?.email || ''
 
   // Collect today's specials from vendors for personal feature (digit 5)
   const specials = vendors.flatMap((vendor) =>
@@ -24,8 +29,34 @@ function HomePage() {
     <>
       {specials.length > 0 && (
         <section>
-          <h2 className="section-title">Today's Specials</h2>
-          <SpecialBanner specials={specials} />
+          <h2 className="section-title">
+            {user ? `Today's special for ${displayName}` : "Today's special"}
+          </h2>
+          {user ? (
+            <SpecialBanner specials={specials} />
+          ) : (
+            <div
+              className="card"
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '1rem',
+                flexWrap: 'wrap',
+              }}
+            >
+              <p className="muted" style={{ margin: 0 }}>
+                Log in to see today&apos;s special
+              </p>
+              <Link
+                to="/login"
+                className="btn btn-small"
+                style={{ width: 'auto', color: '#fff', textDecoration: 'none' }}
+              >
+                Log in
+              </Link>
+            </div>
+          )}
         </section>
       )}
 
