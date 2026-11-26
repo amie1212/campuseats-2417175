@@ -1,11 +1,13 @@
 import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
+import { useAuth } from '../hooks/useAuth.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function VendorPage() {
   const { id } = useParams()
   const { vendor, menu, loading, error } = useVendor(id)
+  const { user } = useAuth()
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
@@ -18,7 +20,13 @@ function VendorPage() {
   }
 
   // Each cart line must know its vendor, so orders can be split per vendor.
-  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
+  const items = menu.map((item) => ({
+    ...item,
+    vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
+  }))
+
+  const isOwner = user && vendor.ownerUid === user.uid
 
   return (
     <section>
@@ -33,6 +41,11 @@ function VendorPage() {
         <span className={vendor.isOpen ? 'status open' : 'status closed'}>
           {vendor.isOpen ? 'Open now' : 'Closed'}
         </span>
+        {isOwner && (
+          <p className="muted" style={{ marginTop: '0.5rem' }}>
+            This is your shop. <Link to="/dashboard">Open the dashboard</Link>
+          </p>
+        )}
       </div>
       <h2 className="section-title">Menu</h2>
       <MenuList items={items} />
