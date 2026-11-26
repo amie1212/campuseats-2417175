@@ -1,33 +1,30 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router'
 
+const pad = (n) => String(n).padStart(2, '0')
+
+// specialEndsAt is a Firestore Timestamp; fall back to 22:00 if a shop has not set one.
+function endTime(special) {
+  if (special.specialEndsAt?.toDate) return special.specialEndsAt.toDate()
+  const end = new Date()
+  end.setHours(22, 0, 0, 0)
+  return end
+}
+
+function formatLeft(end, now) {
+  const diff = end - now
+  if (diff <= 0) return 'Ended'
+  const hours = Math.floor(diff / (1000 * 60 * 60))
+  const minutes = Math.floor((diff / (1000 * 60)) % 60)
+  const seconds = Math.floor((diff / 1000) % 60)
+  return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+}
+
 function SpecialBanner({ specials }) {
-  const [timeLeft, setTimeLeft] = useState('')
+  const [now, setNow] = useState(() => new Date())
 
   useEffect(() => {
-    function calculateTimeLeft() {
-      const now = new Date()
-      // Special ends at 10:00 PM today
-      const end = new Date()
-      end.setHours(22, 0, 0, 0)
-
-      const diff = end - now
-      if (diff <= 0) {
-        setTimeLeft('Ended')
-        return
-      }
-
-      const hours = Math.floor(diff / (1000 * 60 * 60))
-      const minutes = Math.floor((diff / (1000 * 60)) % 60)
-      const seconds = Math.floor((diff / 1000) % 60)
-
-      const pad = (n) => String(n).padStart(2, '0')
-      setTimeLeft(`${pad(hours)}:${pad(minutes)}:${pad(seconds)}`)
-    }
-
-    calculateTimeLeft()
-    const timer = setInterval(calculateTimeLeft, 1000)
-
+    const timer = setInterval(() => setNow(new Date()), 1000)
     return () => clearInterval(timer)
   }, [])
 
@@ -65,10 +62,10 @@ function SpecialBanner({ specials }) {
           </div>
           <div style={{ textAlign: 'right' }}>
             <p className="price" style={{ margin: 0, color: 'var(--green)' }}>
-              RM {special.price.toFixed(2)}
+              RM {Number(special.price).toFixed(2)}
             </p>
             <p className="muted" style={{ margin: '0.2rem 0', fontWeight: 600 }}>
-              Ends in: {timeLeft}
+              Ends in: {formatLeft(endTime(special), now)}
             </p>
             <span style={{ fontSize: '0.85rem', color: 'var(--green)', fontWeight: 600 }}>
               Order now →
