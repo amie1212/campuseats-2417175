@@ -9,16 +9,23 @@ import {
   updateProfile,
 } from 'firebase/auth'
 import { auth } from '../firebase.js'
+<<<<<<< HEAD
 import { ensureUserProfile, subscribeToProfile } from '../services/users.js'
+=======
+>>>>>>> cfe24ffb8404b13ecb3165d1b52dcbed57267b3c
 import { AuthContext } from './auth-context.js'
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
+<<<<<<< HEAD
   const [profile, setProfile] = useState(null) // NEW, next to user and loading
+=======
+>>>>>>> cfe24ffb8404b13ecb3165d1b52dcbed57267b3c
   const [loading, setLoading] = useState(true) // true until Firebase answers
 
   // Listen, don't ask: runs once on load and on every sign-in / sign-out.
   useEffect(() => {
+<<<<<<< HEAD
     let stopProfile = () => {}
     const stopAuth = onAuthStateChanged(auth, async (firebaseUser) => {
       stopProfile()
@@ -47,12 +54,22 @@ export function AuthProvider({ children }) {
       stopAuth()
       stopProfile()
     } // two listeners, two cleanups
+=======
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser)
+      setLoading(false)
+    })
+    return unsubscribe // cleanup: stop listening
+>>>>>>> cfe24ffb8404b13ecb3165d1b52dcbed57267b3c
   }, [])
 
   async function register(name, email, password) {
     const credential = await createUserWithEmailAndPassword(auth, email, password)
     await updateProfile(credential.user, { displayName: name })
+<<<<<<< HEAD
     await ensureUserProfile(credential.user, name)
+=======
+>>>>>>> cfe24ffb8404b13ecb3165d1b52dcbed57267b3c
     setUser({ ...credential.user, displayName: name }) // show the name at once
   }
 
@@ -68,7 +85,11 @@ export function AuthProvider({ children }) {
     return signOut(auth)
   }
 
+<<<<<<< HEAD
   const role = profile?.role ?? null
   const value = { user, profile, role, loading, register, login, loginWithGoogle, logout }
+=======
+  const value = { user, loading, register, login, loginWithGoogle, logout }
+>>>>>>> cfe24ffb8404b13ecb3165d1b52dcbed57267b3c
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

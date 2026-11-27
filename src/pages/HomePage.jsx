@@ -1,6 +1,9 @@
 import { Link } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
+<<<<<<< HEAD
 import { useSpecials } from '../hooks/useSpecials.js'
+=======
+>>>>>>> cfe24ffb8404b13ecb3165d1b52dcbed57267b3c
 import { useAuth } from '../hooks/useAuth.js'
 import VendorCard from '../components/VendorCard.jsx'
 import SpecialBanner from '../components/SpecialBanner.jsx'
@@ -9,12 +12,29 @@ import { Loading, ErrorMessage } from '../components/Status.jsx'
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors()
   const { user } = useAuth()
+<<<<<<< HEAD
   const { specials } = useSpecials(vendors)
+=======
+>>>>>>> cfe24ffb8404b13ecb3165d1b52dcbed57267b3c
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={reload} />
 
   const displayName = user?.displayName || user?.email || ''
+<<<<<<< HEAD
+=======
+
+  // Collect today's specials from vendors for personal feature (digit 5)
+  const specials = vendors.flatMap((vendor) =>
+    (vendor.menu || [])
+      .filter((item) => item.special)
+      .map((item) => ({
+        ...item,
+        vendorId: vendor.id,
+        vendorName: vendor.name,
+      }))
+  )
+>>>>>>> cfe24ffb8404b13ecb3165d1b52dcbed57267b3c
 
   return (
     <>

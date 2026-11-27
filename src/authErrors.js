@@ -7,6 +7,7 @@ const MESSAGES = {
   'auth/popup-closed-by-user': 'Google sign-in was cancelled.',
   'auth/popup-blocked': 'Your browser blocked the Google pop-up. Allow pop-ups for localhost.',
   'auth/network-request-failed': 'No connection. Check your internet and try again.',
+<<<<<<< HEAD
   'auth/configuration-not-found':
     'Authentication is not set up for this project yet. Open the Firebase console > Authentication > Get started.',
   'auth/operation-not-allowed':
@@ -15,6 +16,9 @@ const MESSAGES = {
     'This domain is not allowed to sign in. Add localhost under Authentication > Settings > Authorized domains.',
   'auth/api-key-not-valid.-please-pass-a-valid-api-key.':
     'The Firebase API key is not valid. Check VITE_FIREBASE_API_KEY in .env.local and restart the dev server.',
+=======
+  'auth/configuration-not-found': 'Authentication is not set up for this project yet. Enable it in the Firebase console.',
+>>>>>>> cfe24ffb8404b13ecb3165d1b52dcbed57267b3c
   'auth/user-not-found': 'Wrong email or password.',
   'auth/wrong-password': 'Wrong email or password.',
   'auth/missing-password': 'Enter your password.',
